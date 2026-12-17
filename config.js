@@ -55,6 +55,6 @@ window.aniversario = {
     },
   ],
   music: { src: 'assets/un-dia-en-paris-esteman.mp3', title: 'Un día en París', artist: 'Esteman' },
-  // Vacío usa la dirección del sitio publicado. Para previsualizar un QR real, escribe aquí la URL HTTPS.
-  publicUrl: '',
+  // Dirección del sitio compartida por los enlaces y el QR, incluso en la vista local.
+  publicUrl: 'https://renatogrg.github.io/J-R/',
 };

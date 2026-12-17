@@ -139,6 +139,7 @@
     const toggle = byId('music-toggle');
     const heroToggle = byId('hero-music');
     const status = byId('music-status');
+    const autoStart = new AbortController();
     audio.src = config.music.src;
 
     function updateButtons(playing) {
@@ -147,29 +148,41 @@
       toggle.title = `${playing ? 'Pausar' : 'Reproducir'} «${config.music.title}» de ${config.music.artist}`;
     }
 
-    function playMusic() {
+    function playMusic(manual = false) {
+      if (!audio.paused) return;
       status.textContent = '';
       audio.play().catch((error) => {
-        if (error.name !== 'AbortError') {
-          updateButtons(false);
-          status.textContent = 'No se pudo iniciar la canción. Toca la nota para intentar de nuevo.';
-        }
+        if (error.name === 'AbortError' || (!manual && error.name === 'NotAllowedError')) return;
+        updateButtons(false);
+        status.textContent = 'No se pudo iniciar la canción. Toca la nota para intentar de nuevo.';
       });
     }
 
     function toggleMusic() {
-      if (audio.paused) playMusic();
+      autoStart.abort();
+      if (audio.paused) playMusic(true);
       else audio.pause();
+    }
+
+    function startFromGesture(event) {
+      if (event.target.closest?.('#music-toggle, #hero-music')) return;
+      playMusic();
     }
 
     updateButtons(false);
     toggle.addEventListener('click', toggleMusic);
     heroToggle.addEventListener('click', toggleMusic);
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('#music-toggle, #hero-music')) playMusic();
-    }, { capture: true, once: true });
-    audio.addEventListener('playing', () => updateButtons(true));
+    const gestureOptions = { capture: true, passive: true, signal: autoStart.signal };
+    document.addEventListener('click', startFromGesture, gestureOptions);
+    document.addEventListener('touchend', startFromGesture, gestureOptions);
+    document.addEventListener('keydown', startFromGesture, gestureOptions);
+    window.addEventListener('scroll', () => playMusic(), { once: true, passive: true, signal: autoStart.signal });
+    audio.addEventListener('playing', () => {
+      autoStart.abort();
+      updateButtons(true);
+    });
     audio.addEventListener('pause', () => updateButtons(false));
+    playMusic();
   }
 
   function initializeSharing() {

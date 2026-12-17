@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b211b">
+  <meta name="description" content="Una carta, recuerdos y una canción para celebrar nuestro aniversario.">
+  <title>J&amp;R</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="config.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
+  <script src="historia.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#tiempo">Ir a la historia</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#inicio"><span aria-hidden="true">✦</span><span id="site-name">Para Jazmín</span></a>
+    <nav aria-label="Secciones de la historia">
+      <a href="#carta">Carta</a>
+      <a href="#recuerdos">Recuerdos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Nuestro aniversario</p>
+        <h1 id="hero-title"><span id="hero-name">Jazmín</span><br><em id="hero-accent">bonita.</em></h1>
+        <p class="hero-note" id="hero-note"></p>
+        <div class="hero-actions">
+          <a class="button primary" href="#tiempo">Abrir la historia <span aria-hidden="true">↓</span></a>
+          <button class="text-button" id="hero-music" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> Nuestra canción</button>
+        </div>
+      </div>
+      <div class="cover"><img id="hero-image" fetchpriority="high" alt=""></div>
+    </section>
+
+    <section class="time-section" id="tiempo" aria-labelledby="time-title">
+      <div class="wrap time-layout">
+        <div>
+          <h2 id="time-title">Tiempo <em>juntos</em></h2>
+          <p id="time-since" hidden>Desde el <time id="start-date"></time> <span id="demo-date" hidden>(fecha de ejemplo)</span></p>
+        </div>
+        <dl class="time-grid" id="time-grid" hidden>
+          <div><dt>Años</dt><dd id="years">00</dd></div>
+          <div><dt>Meses</dt><dd id="months">00</dd></div>
+          <div><dt>Días</dt><dd id="days">00</dd></div>
+          <div><dt>Horas</dt><dd id="hours">00</dd></div>
+          <div><dt>Minutos</dt><dd id="minutes">00</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="letter-section" id="carta" aria-labelledby="letter-title">
+      <div class="wrap letter-layout">
+        <header><h2 id="letter-title">Una carta<br> <em>para ti.</em></h2></header>
+        <article class="letter">
+          <p class="salutation" id="salutation"></p>
+          <div id="letter-body"></div>
+          <p class="signature" id="signature"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section wrap" id="recuerdos" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Nuestros <em>recuerdos.</em></h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="share-section" id="compartir" aria-labelledby="share-title">
+      <div class="wrap share-layout">
+        <div>
+          <h2 id="share-title">Guarda esta <em>historia.</em></h2>
+          <p>Escanea el código para volver a abrir la dedicatoria.</p>
+          <div class="share-actions">
+            <a class="button primary" id="download-qr" download="para-jazmin-qr.png" hidden>Descargar QR <span aria-hidden="true">↓</span></a>
+            <button class="button outline" id="copy-link" type="button">Copiar enlace</button>
+            <button class="text-button" id="share-native" type="button" hidden>Compartir <span aria-hidden="true">↗</span></button>
+          </div>
+          <nav class="share-networks" id="share-networks" aria-label="Compartir en redes" hidden>
+            <a id="share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a id="share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="share-x" target="_blank" rel="noopener noreferrer">X</a>
+          </nav>
+          <input class="manual-link" id="manual-link" aria-label="Enlace de la historia" readonly hidden>
+          <p class="status" id="share-status" role="status"></p>
+        </div>
+        <figure class="qr-card">
+          <canvas id="qr-code" role="img" aria-label="Código QR de la dedicatoria"></canvas>
+          <figcaption id="qr-caption"></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span id="footer-name">Para Jazmín</span>
+    <a href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <aside class="music" aria-label="Nuestra canción">
+    <audio id="track" preload="metadata" loop></audio>
+    <p id="music-status" class="status music-status" role="status"></p>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Música de la dedicatoria" aria-pressed="false"><span aria-hidden="true">♫</span></button>
+  </aside>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="photo-caption">
+    <div class="lightbox-frame">
+      <form method="dialog"><button aria-label="Cerrar foto" type="submit" autofocus>×</button></form>
+      <div class="memory-image"><img id="photo-preview" alt=""></div>
+      <p id="photo-caption"></p>
+      <div class="lightbox-nav">
+        <button id="previous-photo" type="button" aria-label="Foto anterior">←</button>
+        <button id="next-photo" type="button" aria-label="Foto siguiente">→</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="wrap">Activa JavaScript para ver la dedicatoria, las fotos y el código QR.</p></noscript>
+</body>
+</html>

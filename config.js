@@ -16,9 +16,9 @@ window.aniversario = {
   letter: {
     salutation: 'Amorcito,',
     paragraphs: [
-      'Me acuerdo de esa noche en el Parque de la Identidad Wanka, en Huancayo. A las 6:44 p. m. nos acercamos y nos dimos nuestro primer abrazo. Una de nuestras primeras fotos es de poquito después. Y a las 7:20 p. m. llegó nuestro primer beso.',
-      'Quería regalarte un lugar donde pudiéramos guardar un poquito de lo nuestro. La música, las fotos y esas cosas pequeñas que siempre me hacen pensar en ti.',
-      'Gracias por convertir los días más simples en días que quiero recordar. Me encanta saber que todavía nos quedan tantos momentos bonitos por vivir.',
+      'Me acuerdo de esa noche en el Parque de la Identidad Wanka, nos acercamos y nos dimos nuestro primer abrazo. Una de nuestras primeras fotos es de poquito después.',
+      'Quería regalarte un lugar donde pudiéramos guardar un poquito de lo nuestro, la música, las fotos y esas cosas pequeñas que siempre me hacen pensar en ti.',
+      'Gracias por convertir los días más simples en días que quiero recordar, me encanta saber que todavía nos quedan tantos momentos bonitos por vivir.',
     ],
     signature: 'Con mucho amor, Renato ♡',
   },
